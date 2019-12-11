@@ -1,0 +1,13 @@
+### How are trees saved in ranger (R version)?
+The trees are saved in `rf$forest$child.nodeIDs`, `rf$forest$split.varIDs` and `rf$forest$split.values`:
+
+`child.nodeIDs` is a list containing two vectors for each tree. These are the child node IDs for each node in the tree. The left children in the first vector, the right children in the second vector. The nodeIDs are 0-indexed. However, since the root of a tree (ID 0) cannot be a child, the 0 is used for terminal nodes. 
+
+In `split.varIDs` there is a vector for each tree with the splitting variables for each node in the tree. These IDs are 0-indexed, too. ~If you use the formula interface, the 0-variable should be the outcome.~ Terminal nodes also have a 0 here. <br />
+**Update:** Since version 0.11.5, the outcome is not included in the variable IDs anymore.
+
+In `split.values` the splitting values for all nodes are saved. In terminal nodes, the outcome for this node is saved in `split.values`.
+
+Note: A 0 in `split.varIDs` is no sufficient condition for a terminal node. Check `child.nodeIDs` to be sure. 
+
+**Update:** The `treeInfo()` function is the recommended interface to access trees of ranger objects.
