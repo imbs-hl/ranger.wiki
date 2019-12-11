@@ -6,6 +6,23 @@ Consider reducing the number of time points for estimation of the cumulative haz
 ### I get strange compilation errors
 The most common problem is an old compiler version. ranger requires C++11 support, i.e.,  gcc >=4.7 or Clang >= 3.0. If you have a newer compiler version and still get compilation errors, please open an issue.
 
+### What happens in case of ties in classification?
+One of the tied classes is selected randomly (in terminal nodes and forest aggregation).
+
+### In which order nodes are splitted?
+Splitting starts at the root (nodeID 0) and continues non-recursively by alway splitting the smallest available nodeID. Example: 
+
+````
+             0
+          /     \
+        /         \
+       1           2
+     /  \        /   \
+    3    4      5     6
+              /   \  
+             7     8
+````
+
 ## R version
 
 ### How to save ranger models on disk?
