@@ -1,4 +1,12 @@
-### How are trees saved in ranger (R version)?
+## R version
+
+### How to save ranger models on disk?
+I recommend to use `saveRDS()`. The ranger forest objects are already serialized.
+
+### How to save memory when calling ranger?
+Since version 0.11.5, use the `x`/`y` interface with a matrix for `x`. In older versions, use `dependent.variable.name` and `data`. For GWAS data, use the _GenABEL_ package.
+
+### How are trees saved in ranger?
 The trees are saved in `rf$forest$child.nodeIDs`, `rf$forest$split.varIDs` and `rf$forest$split.values`:
 
 `child.nodeIDs` is a list containing two vectors for each tree. These are the child node IDs for each node in the tree. The left children in the first vector, the right children in the second vector. The nodeIDs are 0-indexed. However, since the root of a tree (ID 0) cannot be a child, the 0 is used for terminal nodes. 
@@ -11,3 +19,11 @@ In `split.values` the splitting values for all nodes are saved. In terminal node
 Note: A 0 in `split.varIDs` is no sufficient condition for a terminal node. Check `child.nodeIDs` to be sure. 
 
 **Update:** The `treeInfo()` function is the recommended interface to access trees of ranger objects.
+
+## C++ version
+
+## Both versions
+
+### I get strange compilation errors
+The most common problem is an old compiler version. ranger requires C++11 support, i.e.,  gcc >=4.7 or Clang >= 3.0. If you have a newer compiler version and still get compilation errors, please open an issue.
+
