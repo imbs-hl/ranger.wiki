@@ -55,5 +55,8 @@ If you still want to get the votes out of hard classification, use `predict.all 
 ### How to calculate a proximity matrix?
 Use `edarf::extract_proximity()`. See [#234](https://github.com/imbs-hl/ranger/issues/234#issuecomment-342743113) for out-of-bag predictions.
 
+### How to combine the trees of two ranger objects?
+See [#356](https://github.com/imbs-hl/ranger/issues/356#issuecomment-425013209) for a combination function. We will probably add a similar function to the package in the future.
+
 ## C++ version
 
