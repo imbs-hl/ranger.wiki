@@ -46,11 +46,14 @@ Note: A 0 in `split.varIDs` is no sufficient condition for a terminal node. Chec
 **Update:** The `treeInfo()` function is the recommended interface to access trees of ranger objects.
 
 ### How to get class votes in classification?
-If you want to predict probabilities use `probability=TRUE`, e.g.
+If you want to predict probabilities use `probability = TRUE`, e.g.
 ````R
 ranger(Species ~ ., data = iris, probability = TRUE)
 ````
-If you still want to get the votes out of hard classification, use `predict.all=TRUE` in `predict()`. See [#288](https://github.com/imbs-hl/ranger/issues/288#issuecomment-375628972) for out-of-bag predictions.
+If you still want to get the votes out of hard classification, use `predict.all = TRUE` in `predict()`. See [#288](https://github.com/imbs-hl/ranger/issues/288#issuecomment-375628972) for out-of-bag predictions.
+
+### How to calculate a proximity matrix?
+Use `edarf::extract_proximity()`. See [#234](https://github.com/imbs-hl/ranger/issues/234#issuecomment-342743113) for out-of-bag predictions.
 
 ## C++ version
 
