@@ -1,8 +1,5 @@
 ## General
 
-### How to avoid memory problems with survival forests?
-Consider reducing the number of time points for estimation of the cumulative hazards. This can be done by reducing the number of unique time points in the data, e.g. by rounding. We might add an option to do this automatically in the futures, see [#410](../../issues/410).
-
 ### I get strange compilation errors
 The most common problem is an old compiler version. ranger requires C++11 support, i.e.,  gcc >=4.7 or Clang >= 3.0. If you have a newer compiler version and still get compilation errors, please open an issue.
 
@@ -22,6 +19,9 @@ Splitting starts at the root (nodeID 0) and continues non-recursively by alway s
               /   \  
              7     8
 ````
+
+### How to avoid memory problems with survival forests?
+Consider reducing the number of time points for estimation of the cumulative hazards. This can be done by reducing the number of unique time points in the data, e.g. by rounding. We might add an option to do this automatically in the futures, see [#410](../../issues/410).
 
 ## R version
 
