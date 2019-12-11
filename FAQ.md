@@ -49,7 +49,7 @@ Note: A 0 in `split.varIDs` is no sufficient condition for a terminal node. Chec
 If you want to predict probabilities use `probability=TRUE`, e.g.
 ````R
 ranger(Species ~ ., data = iris, probability = TRUE)
-```
+````
 If you still want to get the votes out of hard classification, use `predict.all=TRUE` in `predict()`. See [#288](https://github.com/imbs-hl/ranger/issues/288#issuecomment-375628972) for out-of-bag predictions.
 
 ## C++ version
