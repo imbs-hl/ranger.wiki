@@ -57,6 +57,3 @@ Use `edarf::extract_proximity()`. See [#234](https://github.com/imbs-hl/ranger/i
 
 ### How to combine the trees of two ranger objects?
 See [#356](https://github.com/imbs-hl/ranger/issues/356#issuecomment-425013209) for a combination function. We will probably add a similar function to the package in the future.
-
-## C++ version
-
