@@ -1,7 +1,7 @@
 ## General
 
 ### I get strange compilation errors
-The most common problem is an old compiler version. ranger requires C++11 support, i.e.,  gcc >=4.7 or Clang >= 3.0. If you have a newer compiler version and still get compilation errors, please open an issue.
+The most common problem is an old compiler version. ranger requires C++14 support, i.e.,  gcc >=5 or Clang >= 3.4. If you have a newer compiler version and still get compilation errors, please open an issue.
 
 ### What happens in case of ties in classification?
 One of the tied classes is selected randomly (in terminal nodes and forest aggregation).
