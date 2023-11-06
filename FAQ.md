@@ -6,7 +6,7 @@ The most common problem is an old compiler version. ranger requires C++14 suppor
 ### What happens in case of ties in classification?
 One of the tied classes is selected randomly (in terminal nodes and forest aggregation).
 
-### In which order nodes are splitted?
+### In which order are nodes split?
 Splitting starts at the root (nodeID 0) and continues non-recursively by alway splitting the smallest available nodeID. Example: 
 
 ````
