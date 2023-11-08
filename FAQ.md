@@ -4,7 +4,7 @@
 ranger requires C++14 support. On an up-to-date system with a recent R version, it should compile fine. If it is not working, try these things:
 1. Update R to the newest version. 
 2. Set "CXX = g++ -std=gnu++14" or similar in your local Makevars file. On Linux and Mac, the file should be `~/.R/Makevars`, see [here](https://cran.r-project.org/doc/manuals/r-devel/R-exts.html#Package-subdirectories) for other locations.
-3. Update your C++ compiler 
+3. Update your C++ compiler.
 
 If all that does not help, please open an issue and report your operating system, R version and (if possible) contents of your Makevars file.
 
@@ -26,7 +26,7 @@ Splitting starts at the root (nodeID 0) and continues non-recursively by alway s
 ````
 
 ### How to avoid memory problems with survival forests?
-Consider reducing the number of time points for estimation of the cumulative hazards. This can be done by reducing the number of unique time points in the data, e.g. by rounding. We might add an option to do this automatically in the futures, see [#410](../../issues/410).
+Consider reducing the number of time points for estimation of the cumulative hazards. With ranger version >=0.15.4, you can just use the `time.interest` argument for this.
 
 ## R version
 
