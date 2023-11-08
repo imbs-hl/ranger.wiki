@@ -1,7 +1,11 @@
 ## General
 
 ### I get strange compilation errors
-The most common problem is an old compiler version. ranger requires C++14 support, i.e.,  gcc >=5 or Clang >= 3.4. If you have a newer compiler version and still get compilation errors, please open an issue.
+ranger requires C++14 support. On an up-to-date system with a recent R version, it should compile fine. If it is not working, try these things:
+1. Update R to the newest version. 
+2. Set "CXX = g++ -std=gnu++14" or similar in your local Makevars file. On Linux and Mac, the file should be `~/.R/Makevars`, see [here](https://cran.r-project.org/doc/manuals/r-devel/R-exts.html#Package-subdirectories) for other locations.
+3. Update your C++ compiler 
+If all that does not help, please open an issue and report your operating system, R version and (if possible) contents of your Makevars file.
 
 ### What happens in case of ties in classification?
 One of the tied classes is selected randomly (in terminal nodes and forest aggregation).
